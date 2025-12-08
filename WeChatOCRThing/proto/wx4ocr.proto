@@ -1,0 +1,78 @@
+syntax = "proto3";
+
+package Wx4OCR;
+
+message OCRPoint
+{
+    optional float x = 1;
+    optional float y = 2;
+}
+
+message Box
+{
+    optional OCRPoint topleft = 1;
+    optional OCRPoint topright = 2;
+    optional OCRPoint bottomright = 3;
+    optional OCRPoint bottomleft = 4;
+}
+
+message OCRResultChar
+{
+    optional Box char_box = 1;
+    optional string chars = 2;
+}
+
+message OCRResultLine
+{
+    Box line_box = 1;
+    string text = 2;                //UTF8格式的字符串
+    float rate = 3;                 //单行的识别率
+    repeated OCRResultChar blocks = 4;
+    float left = 5;                 //识别矩形的left\top\right\bottom的坐标
+    float top = 6;
+    float right = 7;
+    float bottom = 8;
+    optional bool unknown_0 = 9;    //未知
+    optional Box box10 = 10;        //未知
+}
+
+message OCRSupportMessage
+{
+    optional bool supported = 1;
+}
+
+message ReqType
+{
+    optional bool t1 = 1;
+    optional bool t2 = 2;
+    optional bool t3 = 3;
+}
+
+message ParseOCRReqMessage
+{
+    optional uint64 task_id = 1;
+    optional string pic_path = 2;
+    optional uint32 xx3 = 3;
+    optional uint32 xx4 = 4;
+    optional bytes pic_data = 5;
+    optional ReqType rt = 6;
+}
+
+message OCRResultInfo
+{
+    repeated OCRResultLine lines = 3;
+    optional uint32 img_width = 4;
+    optional uint32 img_height = 5;
+    optional string cpu_report = 6;
+    optional uint64 time_used = 7;
+}
+
+message ParseOCRRespMessage
+{
+    optional uint64 task_id = 1;
+    optional int32 err_code = 2;
+    optional OCRResultInfo res = 3;
+    optional ReqType rt = 4;
+    optional bytes qrcode = 5; // 二维码识别
+    optional bytes mmfg = 6; // what is mmfg?
+}
